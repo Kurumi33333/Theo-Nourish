@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "禾记 · Nourish",
+    "slug": "theo-nourish",
+    "scheme": "theonourish",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router", "expo-secure-store"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "me.theoryu.nourish"
+    },
+    "android": {
+      "package": "me.theoryu.nourish"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "theo-nourish",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "mobile:dev": "pnpm --filter @nourish/mobile start",
+    "mobile:web": "pnpm --filter @nourish/mobile web",
+    "api:dev": "cd services/api && uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8000",
+    "api:generate": "uv run --locked --project services/api python services/api/export_schema.py && openapi-typescript packages/api-client/openapi.json -o packages/api-client/src/schema.ts",
+    "gate": "bash scripts/gate.sh"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.10.1"
+  }
+}
