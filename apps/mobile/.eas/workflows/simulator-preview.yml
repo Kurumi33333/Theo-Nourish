@@ -1,0 +1,10 @@
+name: iOS browser simulator preview
+on:
+  workflow_dispatch:
+    inputs: {}
+jobs:
+  build:
+    type: build
+    params:
+      platform: ios
+      profile: simulator-preview

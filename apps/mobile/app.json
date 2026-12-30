@@ -6,7 +6,10 @@
     "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
-    "plugins": ["expo-router", "expo-secure-store"],
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "me.theoryu.nourish"
@@ -17,6 +20,18 @@
     "web": {
       "bundler": "metro",
       "output": "single"
+    },
+    "owner": "theoryu",
+    "extra": {
+      "eas": {
+        "projectId": "1f7739e3-554b-4fcb-bd63-dd28e282e3e5"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/1f7739e3-554b-4fcb-bd63-dd28e282e3e5"
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     }
   }
 }

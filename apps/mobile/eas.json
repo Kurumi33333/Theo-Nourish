@@ -1,0 +1,23 @@
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "simulator-preview": {
+      "developmentClient": false,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true,
+        "buildConfiguration": "Release",
+        "withoutCredentials": true,
+        "resourceClass": "medium"
+      },
+      "environment": "preview",
+      "node": "24.24.0",
+      "pnpm": "11.25.0",
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": ""
+      }
+    }
+  }
+}
