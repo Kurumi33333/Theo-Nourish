@@ -1,0 +1,17 @@
+name: Publish native iOS preview update
+defaults:
+  tools:
+    node: '24.24.0'
+    pnpm: '11.25.0'
+on:
+  workflow_dispatch:
+    inputs: {}
+jobs:
+  update:
+    type: update
+    environment: preview
+    params:
+      channel: preview
+      platform: ios
+      message: Native UI preview
+      upload_sentry_sourcemaps: false

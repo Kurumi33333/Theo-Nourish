@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { router } from "expo-router";
+import * as Updates from "expo-updates";
 import {
   Button, DatePicker, DisclosureGroup, Form, Host, HStack, Image, Label,
   LabeledContent, List, NavigationStack, Picker, Section, Spacer, Text,
   TextField, VStack, useNativeState,
 } from "@expo/ui/swift-ui";
 import {
-  accessibilityLabel, buttonStyle, controlSize, datePickerStyle, font,
+  accessibilityLabel, buttonStyle, controlSize, datePickerStyle, disabled, font,
   foregroundStyle, listStyle, navigationTitle, pickerStyle, tag, tint,
 } from "@expo/ui/swift-ui/modifiers";
 import { useDraft } from "./draft";
@@ -126,6 +127,51 @@ function Analysis() {
     </List>
   );
 }
+function PreviewUpdate() {
+  const note = useDraft(s => s.note);
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  const { isUpdatePending } = Updates.useUpdates();
+  async function refresh() {
+    if (!Updates.isEnabled || busy || note) return;
+    setBusy(true);
+    setStatus("正在检查更新…");
+    try {
+      if (!isUpdatePending) {
+        const result = await Updates.checkForUpdateAsync();
+        if (!result.isAvailable) {
+          setStatus("已是最新预览。");
+          return;
+        }
+        setStatus("下载更新中…");
+        const fetched = await Updates.fetchUpdateAsync();
+        if (!fetched.isNew) {
+          setStatus("没有可安装的新版本。");
+          return;
+        }
+      }
+      setStatus("正在重新打开…");
+      await Updates.reloadAsync();
+    } catch {
+      setStatus("更新未完成，当前预览仍可使用。");
+    } finally {
+      setBusy(false);
+    }
+  }
+  const build = Updates.isEmbeddedLaunch ? "内置版本" : "远程更新";
+  return (
+    <Section title="预览版本" footer={<Text>{note ? "请先清空临时草稿，再更新。重新打开会清除内存草稿。" : status || "更新只会下载此项目的界面资源。"}</Text>}>
+      <LabeledContent label={build}>
+        <Text modifiers={caption}>{Updates.updateId?.slice(0, 8) ?? "本地"}</Text>
+      </LabeledContent>
+      <Button label={busy ? "检查中…" : isUpdatePending ? "应用已下载更新" : "检查并更新"}
+        systemImage="arrow.clockwise"
+        onPress={refresh}
+        modifiers={[disabled(!Updates.isEnabled || busy || !!note)]} />
+    </Section>
+  );
+}
+
 function Profile() {
   return (
     <List modifiers={[navigationTitle("我的"), listStyle("insetGrouped")]}>
@@ -138,6 +184,7 @@ function Profile() {
           </VStack>
         </HStack>
       </Section>
+      <PreviewUpdate />
       <Section title="隐私与数据">
         <LabeledContent label="数据存储"><Text modifiers={[secondary]}>仅内存</Text></LabeledContent>
         <DisclosureGroup label="隐私说明">

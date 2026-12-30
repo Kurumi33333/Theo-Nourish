@@ -14,7 +14,8 @@
       },
       "environment": "preview",
       "node": "24.24.0",
-      "pnpm": "11.25.0"
+      "pnpm": "11.25.0",
+      "channel": "preview"
     }
   }
 }

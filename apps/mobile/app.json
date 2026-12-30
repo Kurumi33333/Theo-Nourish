@@ -28,7 +28,12 @@
       }
     },
     "updates": {
-      "url": "https://u.expo.dev/1f7739e3-554b-4fcb-bd63-dd28e282e3e5"
+      "url": "https://u.expo.dev/1f7739e3-554b-4fcb-bd63-dd28e282e3e5",
+      "requestHeaders": {
+        "expo-channel-name": "preview"
+      },
+      "fallbackToCacheTimeout": 8000,
+      "checkAutomatically": "ON_LOAD"
     },
     "runtimeVersion": {
       "policy": "sdkVersion"
