@@ -17,12 +17,12 @@ export default function Layout() {
           headerShown: false,
           tabBarPosition: wide ? "left" : "bottom",
           tabBarLabelPosition: wide ? "beside-icon" : "below-icon",
-          tabBarActiveTintColor: "#294831",
-          tabBarActiveBackgroundColor: wide ? "#e4e8d6" : "transparent",
-          tabBarInactiveTintColor: "#696c5e",
+          tabBarActiveTintColor: "#104b2b",
+          tabBarActiveBackgroundColor: wide ? "#eaf1e8" : "transparent",
+          tabBarInactiveTintColor: "#69736a",
           tabBarStyle: {
-            backgroundColor: "#faf8f0",
-            borderColor: "#deddd1",
+            backgroundColor: "#fcfdfb",
+            borderColor: "transparent", borderTopWidth: 0, borderRightWidth: 0, elevation: 0,
             ...(wide
               ? { width: 132, minWidth: 132, maxWidth: 132, paddingTop: 34 }
               : { height: 72, paddingTop: 6, paddingBottom: 10 }),

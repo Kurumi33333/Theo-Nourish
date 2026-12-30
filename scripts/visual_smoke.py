@@ -19,12 +19,12 @@ with sync_playwright() as p:
         errors=[]
         page.on("pageerror",lambda error: errors.append(str(error)))
         page.goto(f"http://127.0.0.1:{server.server_port}",wait_until="networkidle")
-        page.get_by_text("今日食札",exact=True).wait_for(timeout=20000)
+        page.get_by_text("今天",exact=True).wait_for(timeout=20000)
         page.screenshot(path=out / f"{device}.png")
         for label in ["推荐","记录"]:
             page.get_by_text(label,exact=True).click()
             if label=="推荐":
-                page.get_by_text("当季灵感",exact=True).wait_for()
+                page.get_by_text("发现食材",exact=True).wait_for()
                 if device=="mobile": page.screenshot(path=out / "discover.png")
                 page.get_by_text("燕麦",exact=False).first.click()
         page.get_by_label("当前餐次的临时笔记").wait_for()
@@ -34,7 +34,7 @@ with sync_playwright() as p:
         page.get_by_text("本次草稿",exact=True).wait_for()
         page.get_by_text("分析",exact=True).click()
         page.get_by_role("button",name="月",exact=True).click()
-        page.get_by_text("这一月，留白。",exact=True).wait_for()
+        page.get_by_text("这一月",exact=True).wait_for()
         if device=="mobile": page.screenshot(path=out / "analysis.png")
         page.get_by_text("我的",exact=True).click()
         page.get_by_text("展开",exact=True).click()

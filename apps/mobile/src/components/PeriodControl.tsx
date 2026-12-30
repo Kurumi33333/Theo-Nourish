@@ -19,10 +19,10 @@ export function PeriodControl({
             minHeight: 44,
             justifyContent: "center",
             borderRadius: 28,
-            backgroundColor: v === value ? "#334e3b" : "#e6e9d9",
+            backgroundColor: v === value ? "#104b2b" : "#eaf1e8",
           }}
         >
-          <Text style={{ color: v === value ? "white" : "#283828" }}>{v}</Text>
+          <Text style={{ color: v === value ? "white" : "#181e19" }}>{v}</Text>
         </Pressable>
       ))}
     </View>

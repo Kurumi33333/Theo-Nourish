@@ -12,7 +12,7 @@ export function PeriodControl({
       values={options}
       selectedIndex={options.indexOf(value)}
       onValueChange={change}
-      tintColor="#cbd4aa"
+      tintColor="#eaf1e8"
     />
   );
 }
