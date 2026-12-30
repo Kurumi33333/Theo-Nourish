@@ -7,10 +7,10 @@ import {Icon} from "../components/Icon";
 import {PeriodControl} from "../components/PeriodControl";
 import {useDraft} from "./draft";
 import type {Section} from "./sections";
+import {foods} from "./food-notes";
 
 const C={paper:"#fcfdfb",ink:"#181e19",sub:"#626c64",green:"#104b2b",pale:"#eaf1e8",soft:"#f2f5f0"};
 const titles={today:"今天",discover:"发现食材",journal:"记录一餐",analysis:"饮食趋势",me:"我的"} as const;
-const foods=[["西洋梨","清甜，爽脆的果实。"],["燕麦","适合制作粥和谷物餐。"],["菠菜","鲜嫩的深绿色叶菜。"]];
 function Button({label,onPress}:{label:string;onPress:()=>void}){
  return <Pressable accessibilityRole="button" onPress={onPress} style={({pressed})=>[s.button,pressed&&{opacity:.8}]}><Text style={s.buttonText}>{label}</Text><Icon name="arrow" color="white" size={20}/></Pressable>;
 }
