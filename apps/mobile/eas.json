@@ -14,10 +14,7 @@
       },
       "environment": "preview",
       "node": "24.24.0",
-      "pnpm": "11.25.0",
-      "env": {
-        "EXPO_PUBLIC_API_BASE_URL": ""
-      }
+      "pnpm": "11.25.0"
     }
   }
 }
